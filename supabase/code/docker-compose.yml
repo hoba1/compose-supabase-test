@@ -423,6 +423,8 @@ services:
     volumes:
       - ./volumes/functions:/home/deno/functions:Z
       - deno-cache:/root/.cache/deno
+    env_file:
+      - ./volumes/functions/.env
     depends_on:
       kong:
         condition: service_healthy
